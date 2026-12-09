@@ -29,7 +29,7 @@ jobs:
             unzip -o site.zip -d site
           elif [ -f index.html ]; then
             mkdir -p site
-            cp -r index.html 404.html assets site/ 2>/dev/null || cp -r index.html site/
+            cp -r index.html 404.html assets favicon.png robots.txt .nojekyll site/ 2>/dev/null || cp -r index.html site/
           else
             echo "No site.zip or index.html yet"
             ls -la
