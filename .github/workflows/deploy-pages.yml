@@ -26,7 +26,7 @@ jobs:
         run: |
           if [ -f site.zip ]; then
             mkdir -p site
-            unzip -o site.zip -d site
+            unzip -o site.zip -d site && if [ -f site/site.zip ]; then unzip -o site/site.zip -d site; fi
             # Keep self-hosted Lovable media that is not part of the build output
             if [ -d __l5e ] && [ ! -d site/__l5e ]; then cp -r __l5e site/; fi
           elif [ -f index.html ]; then
