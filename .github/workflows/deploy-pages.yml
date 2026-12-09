@@ -27,6 +27,8 @@ jobs:
           if [ -f site.zip ]; then
             mkdir -p site
             unzip -o site.zip -d site
+            # Keep self-hosted Lovable media that is not part of the build output
+            if [ -d __l5e ] && [ ! -d site/__l5e ]; then cp -r __l5e site/; fi
           elif [ -f index.html ]; then
             mkdir -p site
             cp -r index.html 404.html assets favicon.png robots.txt .nojekyll __l5e site/ 2>/dev/null || cp -r index.html site/
